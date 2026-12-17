@@ -1,0 +1,61 @@
+
+import java.util.Scanner;
+
+public class Gradebook {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // Number of students and assignments
+        int students = 3;
+        int assignments = 4;
+
+        // Create a 2D array to store grades
+        double[][] grades = new double[students][assignments];
+
+        // Store student names
+        String[] names = new String[students];
+
+        // Collect student names and grades
+        for (int i = 0; i < students; i++) {
+
+            System.out.print("Enter student name: ");
+            names[i] = input.nextLine();
+
+            for (int j = 0; j < assignments; j++) {
+
+                System.out.print("Enter grade for assignment "
+                        + (j + 1) + ": ");
+
+                grades[i][j] = input.nextDouble();
+            }
+
+            input.nextLine(); // Clear input
+        }
+
+        // Display gradebook
+        System.out.println("\n===== GRADEBOOK =====");
+
+        for (int i = 0; i < students; i++) {
+
+            double total = 0;
+
+            System.out.println("\nStudent: " + names[i]);
+
+            for (int j = 0; j < assignments; j++) {
+
+                System.out.println("Assignment " + (j + 1)
+                        + ": " + grades[i][j]);
+
+                total += grades[i][j];
+            }
+
+            double average = total / assignments;
+
+            System.out.println("Average: " + average);
+        }
+
+        input.close();
+    }
+}
